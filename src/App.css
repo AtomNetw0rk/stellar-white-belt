@@ -1,0 +1,252 @@
+.app {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* حباب‌های نورانی شناور در پس‌زمینه */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  background: #7c3aed;
+  top: -80px;
+  left: -80px;
+  animation: drift1 14s ease-in-out infinite;
+}
+.orb-2 {
+  width: 320px;
+  height: 320px;
+  background: #06b6d4;
+  bottom: -90px;
+  right: -70px;
+  animation: drift2 16s ease-in-out infinite;
+}
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.15); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -30px) scale(1.1); }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ورود پلکانی عناصر داخل کارت */
+.card > * { animation: riseIn 0.6s ease backwards; }
+.card > *:nth-child(3) { animation-delay: 0.06s; }
+.card > *:nth-child(4) { animation-delay: 0.12s; }
+.card > *:nth-child(5) { animation-delay: 0.18s; }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  font-size: 52px;
+  margin-bottom: 8px;
+  display: inline-block;
+  animation: float 3.5s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.subtitle { font-size: 14px; color: #9ca3af; margin-bottom: 28px; }
+
+.btn {
+  position: relative;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #7c3aed, #4f46e5, #06b6d4);
+  background-size: 200% 100%;
+  box-shadow: 0 8px 26px rgba(124, 58, 237, 0.5);
+  animation: gradientShift 6s ease infinite;
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 0%; }
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.7);
+  filter: brightness(1.08);
+}
+.btn-primary:active { transform: translateY(0) scale(0.97); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; animation: none; }
+.btn-block { width: 100%; margin-top: 8px; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+.btn-link:hover { color: #ef4444; }
+
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -2px;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.wallet-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  animation: riseIn 0.45s ease;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.address { font-family: monospace; font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+
+.balance { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+.balance-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.balance-unit { font-size: 14px; color: #9ca3af; font-weight: 600; }
+
+.form { text-align: left; margin-top: 4px; animation: riseIn 0.45s ease; }
+
+.label { display: block; font-size: 12px; color: #9ca3af; margin: 12px 0 6px; font-weight: 500; }
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.2s ease;
+}
+.input::placeholder { color: #6b7280; }
+.input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+.alert {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  word-break: break-all;
+  animation: riseIn 0.4s ease;
+}
+.alert-success {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #a7f3d0;
+}
+.alert-error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
+.tx-link {
+  display: block;
+  margin-top: 8px;
+  color: #67e8f9;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+.tx-link:hover { opacity: 0.8; }
+
+.footer { margin-top: 28px; font-size: 12px; color: #6b7280; }
