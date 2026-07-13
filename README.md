@@ -44,5 +44,8 @@ Then open http://localhost:5173 in your browser.
 ### Successful transaction
 ![Transaction success](screenshots/transaction.png)
 
+### transaction on explorer
+### https://stellar.expert/explorer/testnet/tx/98910c6623c56f5b7bebada9d6de25425e95fb5bbe0aa0033620df53fea26f66
+
 ## 📄 License
 MIT
